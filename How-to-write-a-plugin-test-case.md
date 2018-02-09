@@ -82,6 +82,7 @@ HttpClient测试用例中的pom.xml将httpclient的版本号设置成`${test.fra
 ### 构建测试用例镜像
 1. pom.xml中添加maven-docker plugin,插件用法:(https://github.com/spotify/docker-maven-plugin). 
 在docker插件中有三个配置项需要注意：`imageName`, `imageTags`,`dockerDirectory`. 
+
 | 字段            | 意义                                                                                               |
 | ---             | ---                                                                                                |
 | imageName       | 镜像名字。推荐格式: skywalking/xxx-scenario, 比如httpClient工程使用 skywalking/httpclient-scenario |
