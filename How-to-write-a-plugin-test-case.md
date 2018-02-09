@@ -212,10 +212,10 @@ SegmentB的segmentRef如下：
 |:----                       |:----                                                                                                                                                                                                    |
 | parentSpanId               | 调用端的SpanID. 例如HttpClient是由SegmentA的SpanID为1的调用的，所以该值为1                                                                                                                              |
 | parentTraceSegmentId       | 调用端的SegmentID. 这个值的格式: ${APPLICATION_CODE[SEGMENT_INDEX]}, `SEGMENT_INDEX`是相对于期望文件的INDEX. 例如SegmentB由`httpclient-case`中的第0个Segment调用的，所以这个值为`${httpclient-case[0]}` |
-| entryServiceName           |                                                                                                                                                                                                         |
+| entryServiceName           | 调用链入口的Segment的服务名词. 例如HttpClient的entryServiceName为`/httpclient-case/case/httpclient`                                                                                                                                                                                          |
 | networkAddress             | 被调用者的网络地址。例如CaseServlet通过127.0.0.1:8080调用到ContextPropagateServlet,所以这个值为127.0.0.1:8080                                                                                             |
 | parentServiceName          | 调用端的SpanID等于0的OperationName                                                                                                                                                                      |
-| entryApplicationInstanceId | 调用入口的实例ID。                                                                                                                                                                                              |
+| entryApplicationInstanceId | 调用链入口的实例ID。                                                                                                                                                                                              |
 
 ### 编写用例配置文件
 1. 添加testcase.yaml文件. HttpClient的[testcase.yaml](https://github.com/SkywalkingTest/skywalking-agent-testcases/blob/master/httpclient-4.3.x-scenario/testcase.yml)
